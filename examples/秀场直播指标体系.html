@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>秀场直播(营收目标)· 指标体系</title>
+<style>
+  :root{--ink:#0d1b2a;--ink-2:#13243a;--ink-3:#1b3050;--line-2:#28415f;--paper:#eef2f6;--muted:#8aa0b8;--muted-2:#5f7790;
+    --blue:#4ea3ff;--blue-dim:#2f6fb0;--amber:#f4b740;--amber-dim:#b98512;--teal:#36c6b0;--rose:#ff6b7a;--green:#4cd07d;--violet:#9d8bff;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--ink);color:var(--paper);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;padding-bottom:60px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  .serif{font-family:Georgia,"Songti SC","Noto Serif SC",serif}
+  .mono{font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace}
+  header.hero{padding:56px 0 34px;border-bottom:1px solid var(--line-2)}
+  .eyebrow{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--amber);font-weight:600;margin-bottom:16px}
+  h1{font-family:Georgia,"Songti SC",serif;font-size:clamp(26px,4.4vw,40px);line-height:1.15;font-weight:600;margin-bottom:14px}
+  h1 em{color:var(--amber);font-style:normal}
+  .lede{color:var(--muted);font-size:16px}
+  section{padding:38px 0;border-bottom:1px solid var(--line-2)}
+  .sec-label{display:flex;align-items:baseline;gap:13px;margin-bottom:8px}
+  .sec-num{font-family:"SF Mono",monospace;font-size:13px;color:var(--blue);border:1px solid var(--blue-dim);border-radius:3px;padding:2px 8px}
+  .sec-label h2{font-size:22px;font-weight:600}
+  .sec-sub{color:var(--muted);font-size:14.5px;margin-bottom:20px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--ink-2);border:1px solid var(--line-2);border-radius:10px;overflow:hidden;margin-bottom:8px}
+  th,td{text-align:left;padding:10px 13px;border-bottom:1px solid var(--line-2);vertical-align:top}
+  th{background:var(--ink-3);font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase}
+  tr:last-child td{border-bottom:none}
+  td.metric{font-weight:600;color:var(--paper)}
+  .mono-cell{font-family:"SF Mono",monospace;font-size:12.5px;color:var(--muted)}
+  .role{color:#cfe2f5;font-weight:600;white-space:nowrap}
+  .tag{font-family:"SF Mono",monospace;font-size:10px;padding:2px 7px;border-radius:3px;white-space:nowrap;display:inline-block}
+  .t-nsm{background:var(--amber);color:var(--ink);font-weight:700}
+  .t-result{background:rgba(244,183,64,.15);color:var(--amber)}
+  .t-l1{background:rgba(78,163,255,.16);color:var(--blue)}
+  .t-supply{background:rgba(54,198,176,.16);color:var(--teal);border:1px dashed rgba(54,198,176,.5)}
+  .t-proc{background:rgba(157,139,255,.16);color:var(--violet)}
+  .t-guard{background:rgba(255,107,122,.16);color:var(--rose)}
+  .axes{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  @media(max-width:720px){.axes{grid-template-columns:1fr}}
+  .axis{background:var(--ink-2);border:1px solid var(--line-2);border-radius:10px;padding:16px 18px}
+  .axis .a-name{font-size:12px;color:var(--muted-2);letter-spacing:.06em;text-transform:uppercase}
+  .axis .a-val{font-size:16px;font-weight:600;color:var(--blue);margin:5px 0 7px}
+  .axis .a-d{font-size:13px;color:var(--muted)}
+  .nsm-box{background:linear-gradient(180deg,rgba(244,183,64,.13),rgba(244,183,64,.03));border:1px solid var(--amber-dim);border-radius:12px;padding:22px 24px}
+  .nsm-box .nb-k{font-size:12px;letter-spacing:.1em;color:var(--amber);text-transform:uppercase;margin-bottom:8px}
+  .nsm-box .nb-v{font-family:Georgia,"Songti SC",serif;font-size:26px;font-weight:600;color:var(--amber);margin-bottom:12px}
+  .nsm-box .nb-d{font-size:14px;color:#e6ecf2}
+  .nsm-box .nb-d b{color:var(--amber)}
+  .guard{margin-top:14px;padding:12px 14px;border-left:2px solid var(--rose);background:rgba(255,107,122,.07);border-radius:0 6px 6px 0;font-size:13.5px;color:#f0dde0}
+  .guard b{color:var(--rose)}
+  .tree-box{background:var(--ink-2);border:1px solid var(--line-2);border-radius:10px;padding:18px 20px}
+  .tree-box pre{font-family:"SF Mono",monospace;font-size:13px;color:var(--teal);background:var(--ink);padding:14px;border-radius:8px;border:1px solid var(--line-2);overflow-x:auto;line-height:1.7}
+  .prio td:first-child{font-weight:600;color:var(--paper)}
+  .go{color:var(--green);font-weight:600} .mid{color:var(--amber);font-weight:600} .no{color:var(--rose);font-weight:600}
+  .boards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  @media(max-width:720px){.boards{grid-template-columns:1fr}}
+  .bcard{background:var(--ink-2);border:1px solid var(--line-2);border-radius:10px;padding:16px 18px}
+  .bcard .b-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}
+  .bcard .b-name{font-size:16px;font-weight:600}
+  .bcard .b-cad{font-family:"SF Mono",monospace;font-size:11px;color:var(--amber)}
+  .bcard .b-who{font-size:12px;color:var(--blue);margin-bottom:8px}
+  .bcard ul{list-style:none;font-size:13px;color:var(--muted)}
+  .bcard li{padding:3px 0 3px 16px;position:relative}
+  .bcard li::before{content:"·";position:absolute;left:4px;color:var(--muted-2)}
+  .migrate{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}
+  .mstep{flex:1;min-width:200px;background:var(--ink-2);border:1px solid var(--line-2);border-radius:10px;padding:14px 16px}
+  .mstep .ms-t{font-family:"SF Mono",monospace;font-size:12px;color:var(--teal);margin-bottom:6px}
+  .mstep .ms-n{font-size:15px;font-weight:600;color:var(--amber)}
+  .mstep .ms-d{font-size:12.5px;color:var(--muted);margin-top:4px}
+  .stages{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media(max-width:720px){.stages{grid-template-columns:1fr}}
+  .stage{background:var(--ink-2);border:1px solid var(--line-2);border-radius:10px;padding:16px 18px}
+  .stage .s-t{font-family:"SF Mono",monospace;font-size:13px;color:var(--teal);margin-bottom:8px}
+  .stage .s-f{font-size:15px;font-weight:600;margin-bottom:6px}
+  .stage .s-d{font-size:13px;color:var(--muted)}
+  .note{padding:12px 15px;border-left:2px solid var(--amber);background:rgba(244,183,64,.06);font-size:13.5px;color:#dce6f0;border-radius:0 6px 6px 0;margin-top:14px}
+  .note b{color:var(--amber)}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-bottom:16px}
+  footer{padding:34px 0 0;color:var(--muted-2);font-size:12.5px}
+  footer .mono{font-size:12px;line-height:1.9;color:var(--muted-2)}
+</style>
+</head>
+<body>
+
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">秀场直播 · 营收目标 · 指标体系设计</div>
+  <h1 class="serif">秀场直播业务指标体系<br><em>北极星 + 护栏 + 量化驱动树 + 双轨指标,职责到岗</em></h1>
+  <p class="lede">营收型秀场直播的完整指标体系:业务结构诊断 → 北极星(配护栏防 Goodhart)→ 量化驱动树(排杠杆优先级)→ 实战/过程双轨 → 节奏看板 → 北极星迁移路线。</p>
+</div></header>
+
+<!-- 00 -->
+<section><div class="wrap">
+  <div class="sec-label"><span class="sec-num">00</span><h2 class="serif">业务结构诊断(四轴)</h2></div>
+  <p class="sec-sub">秀场没有电商 GMV 链路,核心是"打赏变现 + 主播供给 + 大R运营 + 公会生态"。</p>
+  <div class="axes">
+    <div class="axis"><div class="a-name">轴1 · 市场结构</div><div class="a-val">双边 / 多边</div><div class="a-d">主播(供给)+ 观众(消费)+ 公会。→ L1 必须含供给侧 + 公会维度。</div></div>
+    <div class="axis"><div class="a-name">轴2 · 业务角色</div><div class="a-val">营收工具</div><div class="a-d">直接变现。→ 北极星落"付费规模×粘性",不落总流水。</div></div>
+    <div class="axis"><div class="a-name">轴3 · 收入模式</div><div class="a-val">打赏流水 + 贵族订阅分摊</div><div class="a-d">充值→虚拟币→消耗(即时)+ 贵族预收(分摊)。→ 三口径分开看。</div></div>
+    <div class="axis"><div class="a-name">轴4 · 周期性</div><div class="a-val">即时 + 分摊混合</div><div class="a-d">打赏即时确认 + 贵族按周期分摊。→ 月看分摊确认,季看递延余额。</div></div>
+  </div>
+</div></section>
+
+<!-- 01 北极星 + 护栏 -->
+<section><div class="wrap">
+  <div class="sec-label"><span class="sec-num">01</span><h2 class="serif">北极星(配护栏)</h2></div>
+  <div class="nsm-box">
+    <div class="nb-k">★ North Star Metric · 主看:直播业务负责人(总监)</div>
+    <div class="nb-v">月活跃付费用户数 MPU</div>
+    <div class="nb-d">当月有过充值消耗或购买贵族的用户数。<b>不定"总流水":</b>流水滞后、易被几个大R和榜单冲刺刷虚,掩盖盘子虚胖——这正是秀场最大的结构性风险。北极星落 MPU,逼团队做"付费规模 + 粘性",流水放顶层结果指标看。</div>
+    <div class="guard"><b>护栏指标(不能变差,否则增长有毒):</b>① 留存/复充率、客诉率(防诱导付费)· ② 大R集中度、撤回/退款打赏率(防诱导大额、刷大R)· ③ 未成年人付费占比、违规封禁率(合规红线)。</div>
+  </div>
+</div></section>
+
+<!-- 02 量化驱动树 -->
+<section><div class="wrap">
+  <div class="sec-label"><span class="sec-num">02</span><h2 class="serif">量化驱动树(先撬哪个杠杆)</h2></div>
+  <p class="sec-sub">把北极星/流水写成可计算的分解式,按"影响 × 难度 × 护栏风险"排资源优先级。</p>
+  <div class="tree-box">
+    <pre>MPU(北极星) = 活跃观众数 × 付费率
+月流水(结果) = 活跃观众数 × 付费率 × ARPPU
+                                    └ ARPPU = 人均打赏频次 × 单次打赏额</pre>
+    <table class="prio" style="margin-top:14px">
+      <thead><tr><th>杠杆</th><th>对北极星影响</th><th>难度</th><th>护栏风险</th><th>结论</th></tr></thead>
+      <tbody>
+        <tr><td>付费率</td><td>高(直乘 MPU)</td><td>中</td><td>低</td><td class="go">🟢 优先撬</td></tr>
+        <tr><td>打赏频次(PK/榜单/互动)</td><td>中高</td><td>中低</td><td>低</td><td class="go">🟢 做(健康提 ARPPU)</td></tr>
+        <tr><td>贵族续费</td><td>中(稳定盘)</td><td>低</td><td>低</td><td class="go">🟢 做(召回触达)</td></tr>
+        <tr><td>活跃观众数(拉新)</td><td>高</td><td>高(买量贵)</td><td>中</td><td class="mid">🟡 谨慎,看 CAC</td></tr>
+        <tr><td>单次打赏额(涨档位)</td><td>中</td><td>低</td><td>高(诱导大额)</td><td class="no">🔴 慎动</td></tr>
+      </tbody>
+    </table>
+    <div class="note"><b>结论:</b>优先提升付费率,辅以 PK/榜单提高打赏频次、贵族续费召回。应避免依赖上调打赏档位(触发护栏)或低质拉新(ROI 偏低)来充量。</div>
+  </div>
+</div></section>
+
+<!-- 03 实战指标 -->
+<section><div class="wrap">
+  <div class="sec-label"><span class="sec-num">03</span><h2 class="serif">实战观测指标 · 周/月/季 · 看趋势</h2></div>
+  <p class="sec-sub">营收业务三口径同看(流水/分摊确认/递延余额),别只盯总流水。最后一行是护栏。</p>
+  <div class="legend">
+    <span><span class="tag t-nsm">北极星</span></span><span><span class="tag t-result">结果</span></span>
+    <span><span class="tag t-l1">L1</span></span><span><span class="tag t-supply">供给</span></span><span><span class="tag t-guard">护栏</span></span>
+  </div>
+  <table>
+    <thead><tr><th>指标</th><th>层级</th><th>定义/口径</th><th>节奏</th><th>负责岗位</th><th>可干预杠杆</th></tr></thead>
+    <tbody>
+      <tr><td class="metric">月活跃付费用户 MPU</td><td><span class="tag t-nsm">北极星</span></td><td>当月有付费的用户数</td><td class="mono-cell">月/季</td><td class="role">直播业务负责人</td><td>拉新付费 + 召回复充</td></tr>
+      <tr><td class="metric">月流水</td><td><span class="tag t-result">结果</span></td><td>当月虚拟币消耗总额</td><td class="mono-cell">周/月/季</td><td class="role">直播业务负责人</td><td>滞后,不当北极星</td></tr>
+      <tr><td class="metric">付费率</td><td><span class="tag t-l1">L1</span></td><td>付费用户/活跃观众</td><td class="mono-cell">周/月</td><td class="role">付费运营经理</td><td>充值/打赏漏斗、榜单</td></tr>
+      <tr><td class="metric">ARPPU</td><td><span class="tag t-l1">L1</span></td><td>流水/付费用户</td><td class="mono-cell">月</td><td class="role">付费运营经理</td><td>PK、礼物体系、大R运营</td></tr>
+      <tr><td class="metric">贵族分摊确认收入</td><td><span class="tag t-l1">L1</span></td><td>当期分摊确认的订阅收入</td><td class="mono-cell">月</td><td class="role">商业化运营经理</td><td>贵族权益、续费</td></tr>
+      <tr><td class="metric">递延收入余额</td><td><span class="tag t-l1">L1</span></td><td>已收未确认的贵族预收(蓄水池)</td><td class="mono-cell">月/季</td><td class="role">财务分析 FP&A</td><td>反映未来收入涨/缩</td></tr>
+      <tr><td class="metric">开播主播数 / 有效时长</td><td><span class="tag t-supply">供给</span></td><td>供给侧规模</td><td class="mono-cell">周/月</td><td class="role">主播运营经理</td><td>公会拓展、开播激励</td></tr>
+      <tr><td class="metric">活跃公会数 / 头部主播留存</td><td><span class="tag t-supply">供给</span></td><td>供给组织与头部稳定性</td><td class="mono-cell">月/季</td><td class="role">公会 BD 经理</td><td>公会政策、头部维系</td></tr>
+      <tr><td class="metric">大R集中度 / 退款率 / 客诉率 / 未成年付费占比</td><td><span class="tag t-guard">护栏</span></td><td>反向监控,不优化,不能变差</td><td class="mono-cell">月/季</td><td class="role">直播业务负责人</td><td>监控,触线即纠偏</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<!-- 04 过程指标 -->
+<section><div class="wrap">
+  <div class="sec-label"><span class="sec-num">04</span><h2 class="serif">过程指标 · 日/周 · 做环节优化</h2></div>
+  <p class="sec-sub">给执行层(产品经理、各运营)优化具体环节。产品经理负责这里,不背北极星。</p>
+  <table>
+    <thead><tr><th>环节</th><th>过程指标</th><th>负责岗位</th></tr></thead>
+    <tbody>
+      <tr><td class="metric">充值</td><td>充值入口曝光→点击→成功率、首充转化率、充值挽留弹窗点击、档位分布</td><td class="role">商业化产品经理</td></tr>
+      <tr><td class="metric">打赏转化</td><td>进间→停留→打赏漏斗、礼物面板打开率、连击率、PK场次/PK打赏占比、榜单参与率</td><td class="role">直播产品经理 + 用户运营</td></tr>
+      <tr><td class="metric">开播供给</td><td>日开播主播数、平均开播时长、新主播7日开播留存、新主播首播完成流水率</td><td class="role">主播运营经理</td></tr>
+      <tr><td class="metric">公会侧</td><td>新签公会数、公会主播活跃率、公会带新主播达标率</td><td class="role">公会 BD 经理</td></tr>
+      <tr><td class="metric">贵族转化</td><td>贵族入口曝光→购买转化、续费提醒触达率、自动续费扣费成功率</td><td class="role">商业化产品经理 / 运营</td></tr>
+      <tr><td class="metric">大R运营</td><td>大R专属运营触达率、大R流失预警命中率、大R月活/复充率</td><td class="role">大R/VIP 运营经理</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>秀场两个变现催化器单独盯:</b>PK/连麦(打赏最大引擎)和榜单机制(主播榜/贵宾榜冲刺)。</div>
+</div></section>
+
+<!-- 05 看板 -->
+<section><div class="wrap">
+  <div class="sec-label"><span class="sec-num">05</span><h2 class="serif">四套节奏看板</h2></div>
+  <p class="sec-sub">频率越高越看执行与异常(过程),越低越看趋势与结构(实战)。两轨不混在一张看板。</p>
+  <div class="boards">
+    <div class="bcard"><div class="b-h"><span class="b-name">作战看板</span><span class="b-cad">日/周 · 过程</span></div><div class="b-who">给:一线运营 / 产品经理</div><ul><li>充值入口转化、首充转化、打赏漏斗</li><li>日开播主播数、PK场次</li><li>实验数据、异常告警</li></ul></div>
+    <div class="bcard"><div class="b-h"><span class="b-name">周复盘</span><span class="b-cad">周 · 实战L1</span></div><div class="b-who">给:各 L1 owner</div><ul><li>周流水、付费率、MPU(周口径)</li><li>开播主播数、活跃公会数</li><li>本周纠偏动作</li></ul></div>
+    <div class="bcard"><div class="b-h"><span class="b-name">经营看板</span><span class="b-cad">月 · 实战L1+护栏</span></div><div class="b-who">给:直播业务负责人</div><ul><li>北极星 + L1 + 三口径 + 护栏(大R集中度等)</li><li>达成率、贡献拆解、逐条归因</li><li>每行配"为什么 + 下一步"</li></ul></div>
+    <div class="bcard"><div class="b-h"><span class="b-name">战略看板</span><span class="b-cad">季 · 实战结构</span></div><div class="b-who">给:业务负责人 + 高层</div><ul><li>MPU 近4–8季趋势</li><li>三口径是否背离、大R集中度、供给结构</li><li>竞争位、结构性转向决策</li></ul></div>
+  </div>
+  <div class="note"><b>经营 vs 战略:</b>经营看板管"这个月怎么把仗打好"(关注波动、归因、月度纠偏);战略看板管"这场仗还要不要这么打"(刻意忽略短期波动,看结构性变化与转向)。月看大R集中度涨2pt→下月做中小付费激励;连续三季爬升→立项降低头部依赖。</div>
+</div></section>
+
+<!-- 06 阶段演进与北极星迁移(合并原阶段重点) -->
+<section style="border-bottom:none"><div class="wrap">
+  <div class="sec-label"><span class="sec-num">06</span><h2 class="serif">阶段演进与北极星迁移</h2></div>
+  <p class="sec-sub">北极星不是终身制,随业务阶段迁移。下方为各阶段的北极星 / 观测重心,标出当前所处阶段即可。迁移纪律:一次只迁一个、提前一个季度宣布、新旧并行观察。</p>
+  <div class="migrate">
+    <div class="mstep"><div class="ms-t">0 → 1 · 验证变现</div><div class="ms-n">付费率</div><div class="ms-d">打赏链路是否跑通,用户愿不愿为内容付费。</div></div>
+    <div class="mstep"><div class="ms-t">1 → 10 · 规模化</div><div class="ms-n">MPU + 开播主播数</div><div class="ms-d">供需双规模一起拉,任一侧塌了流水都起不来。</div></div>
+    <div class="mstep"><div class="ms-t">10 → N · 收入健康</div><div class="ms-n">ARPPU + 贵族续费率 + 降大R集中度</div><div class="ms-d">把靠头部撑的盘子做厚做稳。</div></div>
+  </div>
+  <div class="note"><b>迁移信号:</b>付费率逼近天花板不再涨 → 迁向 ARPPU/留存;大R集中度连续三季爬升 → 把"降集中度"提为战略级护栏目标。</div>
+</div></section>
+
+<footer><div class="wrap"><div class="mono">
+  方法论来源 · AARRR(McClure, 2007) · North Star Framework(Amplitude) · Lean Analytics(2013) · Goodhart's Law(护栏指标) · OKR 结果-驱动因子(Andy Grove)<br>
+  由「业务指标体系与数据看板」skill 生成 · 业务类型:秀场直播(营收目标)
+</div></div></footer>
+</body>
+</html>

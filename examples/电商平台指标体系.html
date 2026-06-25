@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<!--
+  电商平台(淘宝/天猫式撮合平台)· 指标体系报告
+  由「业务指标体系与数据看板」skill 生成 · 固定章节顺序与 report-skeleton.html 对齐
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>电商平台 · 指标体系</title>
+<style>
+  :root{--ink:#0d1b2a;--ink-2:#13243a;--ink-3:#1b3050;--line-2:#28415f;--paper:#eef2f6;--muted:#8aa0b8;--muted-2:#5f7790;
+    --blue:#4ea3ff;--blue-dim:#2f6fb0;--amber:#f4b740;--amber-dim:#b98512;--teal:#36c6b0;--rose:#ff6b7a;--green:#4cd07d;--violet:#9d8bff;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--ink);color:var(--paper);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;padding-bottom:60px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  .serif{font-family:Georgia,"Songti SC","Noto Serif SC",serif}
+  .mono{font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace}
+  header.hero{padding:56px 0 34px;border-bottom:1px solid var(--line-2)}
+  .eyebrow{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--amber);font-weight:600;margin-bottom:16px}
+  h1{font-family:Georgia,"Songti SC",serif;font-size:clamp(26px,4.4vw,40px);line-height:1.15;font-weight:600;margin-bottom:14px}
+  h1 em{color:var(--amber);font-style:normal}
+  .lede{color:var(--muted);font-size:16px}
+  section{padding:38px 0;border-bottom:1px solid var(--line-2)}
+  .sec-label{display:flex;align-items:baseline;gap:13px;margin-bottom:8px}
+  .sec-num{font-family:"SF Mono",monospace;font-size:13px;color:var(--blue);border:1px solid var(--blue-dim);border-radius:3px;padding:2px 8px}
+  .sec-label h2{font-size:22px;font-weight:600}
+  .sec-sub{color:var(--muted);font-size:14.5px;margin-bottom:20px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--ink-2);border:1px solid var(--line-2);border-radius:10px;overflow:hidden;margin-bottom:8px}
+  th,td{text-align:left;padding:10px 13px;border-bottom:1px solid var(--line-2);vertical-align:top}
+  th{background:var(--ink-3);font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase}
+  tr:last-child td{border-bottom:none}
+  td.metric{font-weight:600;color:var(--paper)}
+  .mono-cell{font-family:"SF Mono",monospace;font-size:12.5px;color:var(--muted)}
+  .role{color:#cfe2f5;font-weight:600;white-space:nowrap}
+  .tag{font-family:"SF Mono",monospace;font-size:10px;padding:2px 7px;border-radius:3px;white-space:nowrap;display:inline-block}
+  .t-nsm{background:var(--amber);color:var(--ink);font-weight:700}
+  .t-result{background:rgba(244,183,64,.15);color:var(--amber)}
+  .t-l1{background:rgba(78,163,255,.16);color:var(--blue)}
+  .t-supply{background:rgba(54,198,176,.16);color:var(--teal);border:1px dashed rgba(54,198,176,.5)}
+  .t-proc{background:rgba(157,139,255,.16);color:var(--violet)}
+  .t-guard{background:rgba(255,107,122,.16);color:var(--rose)}
+  .axes{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  @media(max-width:720px){.axes{grid-template-columns:1fr}}
+  .axis{background:var(--ink-2);border:1px solid var(--line-2);border-radius:10px;padding:16px 18px}
+  .axis .a-name{font-size:12px;color:var(--muted-2);letter-spacing:.06em;text-transform:uppercase}
+  .axis .a-val{font-size:17px;font-weight:600;color:var(--blue);margin:5px 0 7px}
+  .axis .a-d{font-size:13px;color:var(--muted)}
+  .nsm-box{background:linear-gradient(180deg,rgba(244,183,64,.13),rgba(244,183,64,.03));border:1px solid var(--amber-dim);border-radius:12px;padding:22px 24px}
+  .nsm-box .nb-k{font-size:12px;letter-spacing:.1em;color:var(--amber);text-transform:uppercase;margin-bottom:8px}
+  .nsm-box .nb-v{font-family:Georgia,"Songti SC",serif;font-size:24px;font-weight:600;color:var(--amber);margin-bottom:12px}
+  .nsm-box .nb-d{font-size:14px;color:#e6ecf2}
+  .guard{margin-top:14px;padding:11px 14px;border-left:2px solid var(--rose);background:rgba(255,107,122,.07);border-radius:0 6px 6px 0;font-size:13.5px;color:#f0dde0}
+  .guard b{color:var(--rose)}
+  .tree-box{background:var(--ink-2);border:1px solid var(--line-2);border-radius:10px;padding:18px 20px}
+  .tree-box pre{font-family:"SF Mono",monospace;font-size:13px;color:var(--teal);background:var(--ink);padding:14px;border-radius:8px;border:1px solid var(--line-2);overflow-x:auto;line-height:1.7}
+  .boards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  @media(max-width:720px){.boards{grid-template-columns:1fr}}
+  .bcard{background:var(--ink-2);border:1px solid var(--line-2);border-radius:10px;padding:16px 18px}
+  .bcard .b-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}
+  .bcard .b-name{font-size:16px;font-weight:600}
+  .bcard .b-cad{font-family:"SF Mono",monospace;font-size:11px;color:var(--amber)}
+  .bcard .b-who{font-size:12px;color:var(--blue);margin-bottom:8px}
+  .bcard ul{list-style:none;font-size:13px;color:var(--muted)}
+  .bcard li{padding:3px 0 3px 16px;position:relative}
+  .bcard li::before{content:"·";position:absolute;left:4px;color:var(--muted-2)}
+  .migrate{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}
+  .mstep{flex:1;min-width:180px;background:var(--ink-2);border:1px solid var(--line-2);border-radius:10px;padding:14px 16px}
+  .mstep .ms-t{font-family:"SF Mono",monospace;font-size:12px;color:var(--teal);margin-bottom:6px}
+  .mstep .ms-n{font-size:15px;font-weight:600;color:var(--amber)}
+  .mstep .ms-d{font-size:12.5px;color:var(--muted);margin-top:4px}
+  .mstep.cur{border-color:var(--amber-dim);background:linear-gradient(180deg,rgba(244,183,64,.10),rgba(244,183,64,.02))}
+  .mstep.cur .ms-t{color:var(--amber)}
+  .note{padding:12px 15px;border-left:2px solid var(--amber);background:rgba(244,183,64,.06);font-size:13.5px;color:#dce6f0;border-radius:0 6px 6px 0;margin-top:14px}
+  .note b{color:var(--amber)}
+  .twocol{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:720px){.twocol{grid-template-columns:1fr}}
+  .colhead{font-size:13px;font-weight:600;color:var(--blue);margin:2px 0 10px;letter-spacing:.04em}
+  .colhead.supply{color:var(--teal)}
+  footer{padding:34px 0 0;color:var(--muted-2);font-size:12.5px}
+  footer .mono{font-size:12px;line-height:1.9;color:var(--muted-2)}
+</style>
+</head>
+<body>
+
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">电商平台(撮合型)· 规模增长 + 商业化变现 · 指标体系设计</div>
+  <h1 class="serif">电商平台指标体系<br><em>双边健康 · 北极星 + 护栏 · 实战观测 · 过程指标,职责到岗</em></h1>
+  <p class="lede">面向淘宝/天猫式撮合平台(平台不碰货、靠流量变现)。本报告按业务结构诊断 → 北极星(配护栏)→ 量化驱动树 → 实战/过程双轨指标 → 节奏看板 → 北极星迁移的顺序产出。</p>
+</div></header>
+
+<!-- 00 业务结构诊断 -->
+<section><div class="wrap">
+  <div class="sec-label"><span class="sec-num">00</span><h2 class="serif">业务结构诊断(四轴)</h2></div>
+  <p class="sec-sub">电商平台和直播(单边打赏)、会员(单边分摊)最大的不同:有两组用户要同时健康,且"成交"和"收入"是两件事。这四个轴决定指标体系的形状。</p>
+  <div class="axes">
+    <div class="axis"><div class="a-name">轴1 · 市场结构</div><div class="a-val">多边市场(买家 × 卖家 × 服务商)</div><div class="a-d">强双边网络效应 → 必须为卖家侧单独建一套指标,仅观测买家侧会导致判断失真</div></div>
+    <div class="axis"><div class="a-name">轴2 · 业务角色</div><div class="a-val">撮合 + 商业化变现平台</div><div class="a-d">平台不碰货、不赚进销差价 → 钱在"把买家流量卖给卖家",GMV 只是规模水位</div></div>
+    <div class="axis"><div class="a-name">轴3 · 收入模式</div><div class="a-val">流量变现为主(广告 CMR + 技术服务费佣金)</div><div class="a-d">淘宝佣金近乎 0 → 营收核心指标是货币化率 take rate,不是抽佣</div></div>
+    <div class="axis"><div class="a-name">轴4 · 周期性</div><div class="a-val">即时交易 + 强脉冲季节性</div><div class="a-d">618/双11 占大头 → 必须"日常基线 vs 大促脉冲"双口径,否则数据被大促带偏</div></div>
+  </div>
+</div></section>
+
+<!-- 01 北极星 + 护栏 -->
+<section><div class="wrap">
+  <div class="sec-label"><span class="sec-num">01</span><h2 class="serif">北极星(配护栏)</h2></div>
+  <div class="nsm-box">
+    <div class="nb-k">★ North Star Metric · 主看:平台业务负责人</div>
+    <div class="nb-v">年度活跃买家的「确认收货 GMV」<span style="font-size:15px;color:#cfe2f5;font-weight:400"> ＝ 活跃买家数 × 人均年成交频次 × 客单价</span></div>
+    <div class="nb-d">用<b>确认收货口径</b>(剔除未支付/退款)而非下单口径,规避刷单与凑单带来的虚高。<b>为什么不是 GMV(下单口径)</b>:GMV 属易虚荣指标,刷单、凑单满减、仅退款均可推高;<b>为什么不是总营收</b>:营收(CMR)是成交的滞后变现,将其设为北极星会诱导过度提价、损害商家长期价值。营收侧用 <b>货币化率 take rate = CMR ÷ GMV</b> 与北极星并列看(规模 × 变现效率)。</div>
+    <div class="guard"><b>护栏指标(不能变差):</b>① 退货退款率 / 仅退款率(防止刷量与凑单形成的虚高)② 商家平均 ROI、商家流失率(货币化率一旦触及商家承受上限即引发流失)③ 广告挤压自然流量比(防止体验恶化)④ 新客获客成本 CAC(防止采买低质流量充量)。</div>
+  </div>
+</div></section>
+
+<!-- 02 量化驱动树 -->
+<section><div class="wrap">
+  <div class="sec-label"><span class="sec-num">02</span><h2 class="serif">量化驱动树(先撬哪个杠杆)</h2></div>
+  <p class="sec-sub">把北极星和营收都写成可计算的分解式,据弹性排资源优先级。与下面 03 的定性分层并用。</p>
+  <div class="tree-box">
+    <pre>确认收货 GMV = 活跃买家数 × 人均年成交频次 × 客单价
+                 │              │                  └ 件单价 × 连带率(购物车/凑单)
+                 │              └ 品类渗透 × 复购率 × 大促拉动
+                 └ 新客获取 × 老客留存   ← 留存弹性最高 ★
+
+营收 CMR = GMV × take rate(货币化率)
+                  └ take rate = 广告渗透率 × 商家广告预算占比 × 广告竞价效率
+                                   ▲ 受"商家 ROI 承受度"封顶,顶到了 → 商家流失(护栏)</pre>
+    <div class="note"><b>优先级(影响 × 难度 2×2):</b>老客留存(高影响·中难度)＞ 频次/复购(高·中)＞ take rate(高·高,有商家流失天花板)＞ 客单价(中·低)。<b>结论:先打留存与频次,慎碰货币化率。</b></div>
+  </div>
+</div></section>
+
+<!-- 03 实战观测指标 -->
+<section><div class="wrap">
+  <div class="sec-label"><span class="sec-num">03</span><h2 class="serif">实战观测指标 · 周/月/季 · 看趋势</h2></div>
+  <p class="sec-sub">双边平台必须买家侧、卖家侧分开建。给负责人和各 L1 owner 看趋势、达成、结构。</p>
+
+  <div class="twocol">
+    <div>
+      <div class="colhead">买家侧(需求)</div>
+      <table>
+        <thead><tr><th>指标</th><th>层级</th><th>节奏</th><th>负责岗位</th></tr></thead>
+        <tbody>
+          <tr><td class="metric">确认收货 GMV / 活跃买家数</td><td><span class="tag t-nsm">北极星</span></td><td class="mono-cell">月/季</td><td class="role">平台业务负责人</td></tr>
+          <tr><td class="metric">人均年成交频次</td><td><span class="tag t-l1">L1</span></td><td class="mono-cell">周/月</td><td class="role">用户增长负责人</td></tr>
+          <tr><td class="metric">次月复购率 / 老客留存</td><td><span class="tag t-l1">L1</span></td><td class="mono-cell">周/月</td><td class="role">用户运营经理</td></tr>
+          <tr><td class="metric">客单价(件单价×连带率)</td><td><span class="tag t-l1">L1</span></td><td class="mono-cell">周/月</td><td class="role">品类运营经理</td></tr>
+          <tr><td class="metric">退货退款率 / 仅退款率</td><td><span class="tag t-guard">护栏</span></td><td class="mono-cell">周/月</td><td class="role">交易体验负责人</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <div class="colhead supply">卖家侧(供给)— 双边市场必填</div>
+      <table>
+        <thead><tr><th>指标</th><th>层级</th><th>节奏</th><th>负责岗位</th></tr></thead>
+        <tbody>
+          <tr><td class="metric">CMR / 货币化率 take rate</td><td><span class="tag t-result">结果</span></td><td class="mono-cell">月/季</td><td class="role">商业化负责人</td></tr>
+          <tr><td class="metric">动销商家数</td><td><span class="tag t-supply">供给</span></td><td class="mono-cell">周/月</td><td class="role">商家运营经理</td></tr>
+          <tr><td class="metric">商家平均 ROI</td><td><span class="tag t-guard">护栏</span></td><td class="mono-cell">周/月</td><td class="role">商业化产品经理</td></tr>
+          <tr><td class="metric">新商家90天存活率</td><td><span class="tag t-supply">供给</span></td><td class="mono-cell">月</td><td class="role">招商 / 商家成长</td></tr>
+          <tr><td class="metric">头部商家集中度</td><td><span class="tag t-guard">护栏</span></td><td class="mono-cell">月</td><td class="role">生态治理负责人</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="note"><b>三个量分清:</b>「成交 GMV」(规模水位)≠「CMR 营收」(把流量卖给商家的钱,滞后于成交)≠「take rate 货币化率」(变现效率,有商家 ROI 天花板)。混在一起看是电商平台最常见的指标错误。</div>
+</div></section>
+
+<!-- 04 过程指标 -->
+<section><div class="wrap">
+  <div class="sec-label"><span class="sec-num">04</span><h2 class="serif">过程指标 · 日/周 · 做环节优化</h2></div>
+  <p class="sec-sub">给执行层(产品经理、各运营)做具体环节优化。产品经理负责的是这里,不背北极星。</p>
+  <table>
+    <thead><tr><th>环节</th><th>过程指标</th><th>负责岗位</th></tr></thead>
+    <tbody>
+      <tr><td class="metric">流量 / 访问</td><td>DAU、UV、人均停留时长、信息流广告负反馈率</td><td class="role">流量产品经理</td></tr>
+      <tr><td class="metric">搜索 / 推荐</td><td>搜索→点击率、推荐点击率、搜索无结果率</td><td class="role">搜推产品经理</td></tr>
+      <tr><td class="metric">商详 → 加购</td><td>详情页转化率、加购率、收藏率</td><td class="role">交易产品经理</td></tr>
+      <tr><td class="metric">下单 → 支付</td><td>下单转化率、支付成功率、弃单率</td><td class="role">交易产品经理</td></tr>
+      <tr><td class="metric">商家广告投放</td><td>广告点击率、出价竞争度、广告填充率</td><td class="role">商业化产品经理</td></tr>
+      <tr><td class="metric">履约</td><td>发货时效、物流时效、客诉率</td><td class="role">履约运营经理</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<!-- 05 四套节奏看板 -->
+<section><div class="wrap">
+  <div class="sec-label"><span class="sec-num">05</span><h2 class="serif">四套节奏看板</h2></div>
+  <p class="sec-sub">频率越高越看执行与异常(过程),越低越看趋势与结构(实战)。两轨不混在一张看板。</p>
+  <div class="boards">
+    <div class="bcard"><div class="b-h"><span class="b-name">作战看板</span><span class="b-cad">日/周 · 过程</span></div><div class="b-who">给:各产品经理 / 运营</div><ul><li>DAU、支付成功率、转化漏斗各环节</li><li>广告填充率、客诉率、大促实时大盘</li></ul></div>
+    <div class="bcard"><div class="b-h"><span class="b-name">周复盘</span><span class="b-cad">周 · 实战L1</span></div><div class="b-who">给:增长 / 品类 / 商家运营</div><ul><li>频次、复购、动销商家周波动</li><li>护栏:退款率、商家 ROI 异动</li></ul></div>
+    <div class="bcard"><div class="b-h"><span class="b-name">经营看板</span><span class="b-cad">月 · 实战L1</span></div><div class="b-who">给:平台业务负责人</div><ul><li>北极星 + 买家/卖家双边 L1 + 护栏 + 达成率</li><li>take rate、双边健康度,每行配"为什么+下一步"</li></ul></div>
+    <div class="bcard"><div class="b-h"><span class="b-name">战略看板</span><span class="b-cad">季 · 实战结构</span></div><div class="b-who">给:负责人 + 高层</div><ul><li>北极星趋势、用户结构、供给结构</li><li>竞争位势(vs 抖音电商/拼多多)、北极星迁移信号</li></ul></div>
+  </div>
+  <div class="note"><b>经营 vs 战略:</b>经营看板管"这个月怎么把仗打好"(关注波动、归因、月度纠偏);战略看板管"这场仗还要不要这么打"(刻意忽略短期波动,看结构性变化与转向,如用户是否在被抖音/拼多多结构性分流)。</div>
+</div></section>
+
+<!-- 06 阶段演进与北极星迁移 -->
+<section style="border-bottom:none"><div class="wrap">
+  <div class="sec-label"><span class="sec-num">06</span><h2 class="serif">阶段演进与北极星迁移</h2></div>
+  <p class="sec-sub">阿里电商的北极星历史上真的迁移过,是教科书级案例。北极星不是终身制,随业务阶段与竞争位势迁移。迁移纪律:一次只迁一个、提前一个季度向组织宣布、新旧并行观察一个周期再切。</p>
+  <div class="migrate">
+    <div class="mstep"><div class="ms-t">规模期 · 0→1</div><div class="ms-n">GMV(成交规模)</div><div class="ms-d">双边都缺,先把盘子做大,验证撮合跑得通</div></div>
+    <div class="mstep"><div class="ms-t">变现期 · 1→10</div><div class="ms-n">CMR / take rate</div><div class="ms-d">GMV 见顶、商家广告需求旺,开始把流量变现</div></div>
+    <div class="mstep cur"><div class="ms-t">防御期 · 当下 ●</div><div class="ms-n">DAU / 时长 + 复购</div><div class="ms-d">被抖音/拼多多抢用户、货币化率顶到商家 ROI 天花板 → 被迫从"变现"退回"守用户"</div></div>
+  </div>
+  <div class="note"><b>迁移信号(出现即考虑切换):</b>① 货币化率提升但商家流失率/ROI 投诉同步上升 → 已到变现天花板 ② 活跃买家数环比停滞、用户时长被竞品分流 → 从"变现"转"守用户" ③ 新客 CAC 持续高于 LTV → 增长模型需重估。</div>
+</div></section>
+
+<footer><div class="wrap"><div class="mono">
+  方法论来源 · AARRR(McClure, 2007) · North Star Framework(Amplitude) · Lean Analytics(2013) · Goodhart's Law(护栏指标) · OKR 结果-驱动因子(Andy Grove)<br>
+  由「业务指标体系与数据看板」skill 生成 · 业务类型:电商平台(撮合型 · 双边市场 · 流量变现)
+</div></div></footer>
+</body>
+</html>

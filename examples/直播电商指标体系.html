@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<!--
+  直播电商(抖音电商/淘宝直播式 内容带货平台)· 指标体系报告
+  混合业态:直播(内容供给+注意力)× 电商(双边成交+take rate)
+  由「业务指标体系与数据看板」skill 生成 · 章节顺序与 report-skeleton.html 对齐
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>直播电商 · 指标体系</title>
+<style>
+  :root{--ink:#0d1b2a;--ink-2:#13243a;--ink-3:#1b3050;--line-2:#28415f;--paper:#eef2f6;--muted:#8aa0b8;--muted-2:#5f7790;
+    --blue:#4ea3ff;--blue-dim:#2f6fb0;--amber:#f4b740;--amber-dim:#b98512;--teal:#36c6b0;--rose:#ff6b7a;--green:#4cd07d;--violet:#9d8bff;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--ink);color:var(--paper);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;padding-bottom:60px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  .serif{font-family:Georgia,"Songti SC","Noto Serif SC",serif}
+  .mono{font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace}
+  header.hero{padding:56px 0 34px;border-bottom:1px solid var(--line-2)}
+  .eyebrow{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--amber);font-weight:600;margin-bottom:16px}
+  h1{font-family:Georgia,"Songti SC",serif;font-size:clamp(26px,4.4vw,40px);line-height:1.15;font-weight:600;margin-bottom:14px}
+  h1 em{color:var(--amber);font-style:normal}
+  .lede{color:var(--muted);font-size:16px}
+  section{padding:38px 0;border-bottom:1px solid var(--line-2)}
+  .sec-label{display:flex;align-items:baseline;gap:13px;margin-bottom:8px}
+  .sec-num{font-family:"SF Mono",monospace;font-size:13px;color:var(--blue);border:1px solid var(--blue-dim);border-radius:3px;padding:2px 8px}
+  .sec-label h2{font-size:22px;font-weight:600}
+  .sec-sub{color:var(--muted);font-size:14.5px;margin-bottom:20px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--ink-2);border:1px solid var(--line-2);border-radius:10px;overflow:hidden;margin-bottom:8px}
+  th,td{text-align:left;padding:10px 13px;border-bottom:1px solid var(--line-2);vertical-align:top}
+  th{background:var(--ink-3);font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase}
+  tr:last-child td{border-bottom:none}
+  td.metric{font-weight:600;color:var(--paper)}
+  .mono-cell{font-family:"SF Mono",monospace;font-size:12.5px;color:var(--muted)}
+  .role{color:#cfe2f5;font-weight:600;white-space:nowrap}
+  .tag{font-family:"SF Mono",monospace;font-size:10px;padding:2px 7px;border-radius:3px;white-space:nowrap;display:inline-block}
+  .t-nsm{background:var(--amber);color:var(--ink);font-weight:700}
+  .t-result{background:rgba(244,183,64,.15);color:var(--amber)}
+  .t-l1{background:rgba(78,163,255,.16);color:var(--blue)}
+  .t-supply{background:rgba(54,198,176,.16);color:var(--teal);border:1px dashed rgba(54,198,176,.5)}
+  .t-supply2{background:rgba(157,139,255,.16);color:var(--violet);border:1px dashed rgba(157,139,255,.5)}
+  .t-proc{background:rgba(157,139,255,.16);color:var(--violet)}
+  .t-guard{background:rgba(255,107,122,.16);color:var(--rose)}
+  .axes{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  @media(max-width:720px){.axes{grid-template-columns:1fr}}
+  .axis{background:var(--ink-2);border:1px solid var(--line-2);border-radius:10px;padding:16px 18px}
+  .axis .a-name{font-size:12px;color:var(--muted-2);letter-spacing:.06em;text-transform:uppercase}
+  .axis .a-val{font-size:17px;font-weight:600;color:var(--blue);margin:5px 0 7px}
+  .axis .a-d{font-size:13px;color:var(--muted)}
+  .nsm-box{background:linear-gradient(180deg,rgba(244,183,64,.13),rgba(244,183,64,.03));border:1px solid var(--amber-dim);border-radius:12px;padding:22px 24px}
+  .nsm-box .nb-k{font-size:12px;letter-spacing:.1em;color:var(--amber);text-transform:uppercase;margin-bottom:8px}
+  .nsm-box .nb-v{font-family:Georgia,"Songti SC",serif;font-size:23px;font-weight:600;color:var(--amber);margin-bottom:12px}
+  .nsm-box .nb-d{font-size:14px;color:#e6ecf2}
+  .guard{margin-top:14px;padding:11px 14px;border-left:2px solid var(--rose);background:rgba(255,107,122,.07);border-radius:0 6px 6px 0;font-size:13.5px;color:#f0dde0}
+  .guard b{color:var(--rose)}
+  .tree-box{background:var(--ink-2);border:1px solid var(--line-2);border-radius:10px;padding:18px 20px}
+  .tree-box pre{font-family:"SF Mono",monospace;font-size:12.5px;color:var(--teal);background:var(--ink);padding:14px;border-radius:8px;border:1px solid var(--line-2);overflow-x:auto;line-height:1.7}
+  .boards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  @media(max-width:720px){.boards{grid-template-columns:1fr}}
+  .bcard{background:var(--ink-2);border:1px solid var(--line-2);border-radius:10px;padding:16px 18px}
+  .bcard .b-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}
+  .bcard .b-name{font-size:16px;font-weight:600}
+  .bcard .b-cad{font-family:"SF Mono",monospace;font-size:11px;color:var(--amber)}
+  .bcard .b-who{font-size:12px;color:var(--blue);margin-bottom:8px}
+  .bcard ul{list-style:none;font-size:13px;color:var(--muted)}
+  .bcard li{padding:3px 0 3px 16px;position:relative}
+  .bcard li::before{content:"·";position:absolute;left:4px;color:var(--muted-2)}
+  .migrate{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}
+  .mstep{flex:1;min-width:170px;background:var(--ink-2);border:1px solid var(--line-2);border-radius:10px;padding:14px 16px}
+  .mstep .ms-t{font-family:"SF Mono",monospace;font-size:12px;color:var(--teal);margin-bottom:6px}
+  .mstep .ms-n{font-size:15px;font-weight:600;color:var(--amber)}
+  .mstep .ms-d{font-size:12.5px;color:var(--muted);margin-top:4px}
+  .mstep.cur{border-color:var(--amber-dim);background:linear-gradient(180deg,rgba(244,183,64,.10),rgba(244,183,64,.02))}
+  .mstep.cur .ms-t{color:var(--amber)}
+  .note{padding:12px 15px;border-left:2px solid var(--amber);background:rgba(244,183,64,.06);font-size:13.5px;color:#dce6f0;border-radius:0 6px 6px 0;margin-top:14px}
+  .note b{color:var(--amber)}
+  .twocol{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:6px}
+  @media(max-width:720px){.twocol{grid-template-columns:1fr}}
+  .colhead{font-size:13px;font-weight:600;color:var(--blue);margin:2px 0 10px;letter-spacing:.04em}
+  .colhead.supply{color:var(--teal)}
+  .colhead.supply2{color:var(--violet)}
+  .colhead.result{color:var(--amber)}
+  .supply-band{border-left:2px solid var(--teal);padding-left:14px;margin-top:18px}
+  .supply-band .band-t{font-size:13px;color:var(--teal);font-weight:600;margin-bottom:12px}
+  footer{padding:34px 0 0;color:var(--muted-2);font-size:12.5px}
+  footer .mono{font-size:12px;line-height:1.9;color:var(--muted-2)}
+</style>
+</head>
+<body>
+
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">直播电商(内容带货)· 成交增长 + 商业化变现 · 指标体系设计</div>
+  <h1 class="serif">直播电商指标体系<br><em>双供给侧 · 北极星 + 护栏 · 实战观测 · 过程指标,职责到岗</em></h1>
+  <p class="lede">混合业态:继承直播的"内容供给 + 注意力",叠加电商的"双边成交 + 货币化率"。本报告按业务结构诊断 → 北极星(配护栏)→ 量化驱动树 → 实战/过程双轨指标 → 节奏看板 → 北极星迁移的顺序产出。</p>
+</div></header>
+
+<!-- 00 业务结构诊断 -->
+<section><div class="wrap">
+  <div class="sec-label"><span class="sec-num">00</span><h2 class="serif">业务结构诊断(四轴)</h2></div>
+  <p class="sec-sub">直播电商是直播与电商的叠加,但不是简单相加:它有<b>两个供给侧</b>(内容供给=主播/达人,商品供给=商家),且因冲动消费导致退货率显著高于传统电商——退货治理成为头号护栏。</p>
+  <div class="axes">
+    <div class="axis"><div class="a-name">轴1 · 市场结构</div><div class="a-val">多边市场 · 双供给侧</div><div class="a-d">买家 × 主播/达人(内容供给)× 商家(商品供给)。需为两个供给侧分别建指标,这是与纯电商、纯直播的根本差异</div></div>
+    <div class="axis"><div class="a-name">轴2 · 业务角色</div><div class="a-val">内容驱动的交易平台</div><div class="a-d">以内容(直播/短视频)制造即时转化,流量入口是内容、价值锚点是成交。北极星落在"健康成交"</div></div>
+    <div class="axis"><div class="a-name">轴3 · 收入模式</div><div class="a-val">成交抽佣 + 投流广告(混合)</div><div class="a-d">电商佣金/技术服务费 + 投流广告(千川式)为主,打赏为辅。核心营收 ＝ GMV × take rate + 投流收入</div></div>
+    <div class="axis"><div class="a-name">轴4 · 周期性</div><div class="a-val">即时交易 + 直播场次脉冲 + 大促脉冲</div><div class="a-d">单场直播即是一次脉冲,叠加大促,波动比纯电商更剧烈 → 需"场次 / 日常基线 / 大促"三层口径</div></div>
+  </div>
+</div></section>
+
+<!-- 01 北极星 + 护栏 -->
+<section><div class="wrap">
+  <div class="sec-label"><span class="sec-num">01</span><h2 class="serif">北极星(配护栏)</h2></div>
+  <div class="nsm-box">
+    <div class="nb-k">★ North Star Metric · 主看:直播电商业务负责人</div>
+    <div class="nb-v">月成交活跃买家的「结算 GMV」<span style="font-size:14px;color:#cfe2f5;font-weight:400"> ＝ 看播UV × 成交转化率 × 客单价 × 履约率(1−退货率)</span></div>
+    <div class="nb-d">采用<b>结算口径</b>(成交后剔除退货退款),而非下单 GMV。<b>为什么不是下单 GMV</b>:直播冲动消费的退货率显著高于传统电商,下单 GMV 与真实成交脱节严重,易高估;<b>为什么不是看播时长</b>:时长只是中间量,不带货的时长不产生价值。营收侧用 <b>货币化率 take rate(佣金+投流)</b>与北极星并列看。</div>
+    <div class="guard"><b>护栏指标(不能变差):</b>① <b>退货退款率 / 仅退款率 —— 直播电商的头号护栏</b>(冲动消费易退货,下单 GMV 虚高的主因)② 投流 ROAS / 自然流量占比(防止 GMV 主要由买量堆砌)③ 虚假宣传投诉率 / 售后纠纷率(直播话术合规红线)④ 头部主播 GMV 集中度(防止过度依赖少数主播,单点波动引发大盘塌陷)。</div>
+  </div>
+</div></section>
+
+<!-- 02 量化驱动树 -->
+<section><div class="wrap">
+  <div class="sec-label"><span class="sec-num">02</span><h2 class="serif">量化驱动树(先撬哪个杠杆)</h2></div>
+  <p class="sec-sub">把北极星与营收写成可计算的分解式,据弹性排资源优先级。注意履约率(1−退货率)是直播电商独有的乘数项。</p>
+  <div class="tree-box">
+    <pre>结算 GMV = 看播UV × 成交转化率 × 客单价 × 履约率(1−退货率)
+              │          │                       └ 受选品质量、话术真实度驱动 ← 退货治理是健康度关键 ★
+              │          └ 受主播能力、选品匹配、价格力驱动
+              └ 内容供给(场次 × 场均观看)× 推荐分发效率 ← 内容供给侧弹性最高 ★
+
+营收 = GMV × take rate(佣金) + 投流广告收入
+                              ▲ 投流占比过高 → 自然流量萎缩(护栏:自然流量占比)</pre>
+    <div class="note"><b>优先级(影响 × 难度 2×2):</b>内容供给/达人活跃(高影响·中难度)＞ 退货治理(高·中,直接提升结算 GMV)＞ 转化率(高·中)＞ 货币化率/投流(中·高,有自然流量天花板)。<b>结论:供给与退货治理优先,投流变现审慎推进。</b></div>
+  </div>
+</div></section>
+
+<!-- 03 实战观测指标 -->
+<section><div class="wrap">
+  <div class="sec-label"><span class="sec-num">03</span><h2 class="serif">实战观测指标 · 周/月/季 · 看趋势</h2></div>
+  <p class="sec-sub">直播电商需建三组:消费侧(买家)、内容供给侧(主播/达人)、商品供给侧(商家)。双供给侧是它区别于纯电商(单一商家供给)与纯直播(单一主播供给)的核心。</p>
+
+  <div class="twocol">
+    <div>
+      <div class="colhead">消费侧(买家 · 需求)</div>
+      <table>
+        <thead><tr><th>指标</th><th>层级</th><th>节奏</th><th>负责岗位</th></tr></thead>
+        <tbody>
+          <tr><td class="metric">结算 GMV / 成交活跃买家数</td><td><span class="tag t-nsm">北极星</span></td><td class="mono-cell">月/季</td><td class="role">直播电商业务负责人</td></tr>
+          <tr><td class="metric">成交转化率(看播→下单)</td><td><span class="tag t-l1">L1</span></td><td class="mono-cell">周/月</td><td class="role">用户增长负责人</td></tr>
+          <tr><td class="metric">复购率 / 次月复购</td><td><span class="tag t-l1">L1</span></td><td class="mono-cell">周/月</td><td class="role">用户运营经理</td></tr>
+          <tr><td class="metric">客单价</td><td><span class="tag t-l1">L1</span></td><td class="mono-cell">周/月</td><td class="role">品类运营经理</td></tr>
+          <tr><td class="metric">退货退款率 / 仅退款率</td><td><span class="tag t-guard">护栏</span></td><td class="mono-cell">周/月</td><td class="role">交易体验负责人</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <div class="colhead result">商业化(结果 · 营收)</div>
+      <table>
+        <thead><tr><th>指标</th><th>层级</th><th>节奏</th><th>负责岗位</th></tr></thead>
+        <tbody>
+          <tr><td class="metric">货币化率 take rate(佣金+投流)</td><td><span class="tag t-result">结果</span></td><td class="mono-cell">月/季</td><td class="role">商业化负责人</td></tr>
+          <tr><td class="metric">投流广告收入</td><td><span class="tag t-result">结果</span></td><td class="mono-cell">月</td><td class="role">商业化负责人</td></tr>
+          <tr><td class="metric">投流 ROAS</td><td><span class="tag t-guard">护栏</span></td><td class="mono-cell">周/月</td><td class="role">商业化产品经理</td></tr>
+          <tr><td class="metric">自然流量占比</td><td><span class="tag t-guard">护栏</span></td><td class="mono-cell">周/月</td><td class="role">流量产品经理</td></tr>
+          <tr><td class="metric">虚假宣传投诉率</td><td><span class="tag t-guard">护栏</span></td><td class="mono-cell">周/月</td><td class="role">内容安全负责人</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="supply-band">
+    <div class="band-t">双供给侧(直播电商独有 —— 内容供给 × 商品供给)</div>
+    <div class="twocol" style="margin-bottom:0">
+      <div>
+        <div class="colhead supply">内容供给侧(主播 / 达人 / MCN)</div>
+        <table>
+          <thead><tr><th>指标</th><th>层级</th><th>节奏</th><th>负责岗位</th></tr></thead>
+          <tbody>
+            <tr><td class="metric">活跃带货达人数</td><td><span class="tag t-supply">内容供给</span></td><td class="mono-cell">周/月</td><td class="role">达人生态负责人</td></tr>
+            <tr><td class="metric">场均观看 / 场均 GMV</td><td><span class="tag t-supply">内容供给</span></td><td class="mono-cell">周/月</td><td class="role">达人运营经理</td></tr>
+            <tr><td class="metric">新达人90日存活率</td><td><span class="tag t-supply">内容供给</span></td><td class="mono-cell">月</td><td class="role">达人成长经理</td></tr>
+            <tr><td class="metric">头部主播 GMV 集中度</td><td><span class="tag t-guard">护栏</span></td><td class="mono-cell">月</td><td class="role">达人生态负责人</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <div class="colhead supply2">商品供给侧(商家 / 供应链)</div>
+        <table>
+          <thead><tr><th>指标</th><th>层级</th><th>节奏</th><th>负责岗位</th></tr></thead>
+          <tbody>
+            <tr><td class="metric">动销商家数 / SKU 丰富度</td><td><span class="tag t-supply2">商品供给</span></td><td class="mono-cell">周/月</td><td class="role">商家供给负责人</td></tr>
+            <tr><td class="metric">商家平均 GMV / ROI</td><td><span class="tag t-supply2">商品供给</span></td><td class="mono-cell">月</td><td class="role">商家运营经理</td></tr>
+            <tr><td class="metric">新商家90日存活率</td><td><span class="tag t-supply2">商品供给</span></td><td class="mono-cell">月</td><td class="role">招商 / 商家成长</td></tr>
+            <tr><td class="metric">劣质商品 / 高退货商品占比</td><td><span class="tag t-guard">护栏</span></td><td class="mono-cell">周/月</td><td class="role">商品治理负责人</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="note"><b>口径分清:</b>「下单 GMV」(含高比例退货,易虚高)≠「结算 GMV」(剔退货,真实成交)≠「take rate 货币化率」(佣金+投流变现效率)。直播电商最常见的指标误区,是用下单 GMV 对外宣称规模,而真实经营必须以结算 GMV 为准。</div>
+</div></section>
+
+<!-- 04 过程指标 -->
+<section><div class="wrap">
+  <div class="sec-label"><span class="sec-num">04</span><h2 class="serif">过程指标 · 日/场/周 · 做环节优化</h2></div>
+  <p class="sec-sub">给执行层(产品经理、各运营、治理)做具体环节优化。直播电商以"单场"为重要分析单元,过程指标需支持场次级复盘。</p>
+  <table>
+    <thead><tr><th>环节</th><th>过程指标</th><th>负责岗位</th></tr></thead>
+    <tbody>
+      <tr><td class="metric">流量 / 进场</td><td>直播间曝光→点击率、进场 UV、推荐分发量</td><td class="role">流量产品经理</td></tr>
+      <tr><td class="metric">留人(内容)</td><td>平均停留时长、互动率、关注转化率</td><td class="role">直播产品经理</td></tr>
+      <tr><td class="metric">转化(成交)</td><td>商品点击率、下单转化率、UV 价值、GPM(千次观看成交额)</td><td class="role">交易产品经理</td></tr>
+      <tr><td class="metric">选品 / 货盘</td><td>上架 SKU 数、爆品动销率、价格力指数</td><td class="role">选品运营经理</td></tr>
+      <tr><td class="metric">投流</td><td>投流消耗、ROAS、自然/付费流量比</td><td class="role">商业化产品经理</td></tr>
+      <tr><td class="metric">履约 / 售后</td><td>发货时效、退货率、客诉率、纠纷处置时效</td><td class="role">履约售后负责人</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<!-- 05 四套节奏看板 -->
+<section><div class="wrap">
+  <div class="sec-label"><span class="sec-num">05</span><h2 class="serif">四套节奏看板</h2></div>
+  <p class="sec-sub">直播电商在标准四套之外,需额外保留"场次复盘"作为最小作战单元。频率越高越看执行(过程),越低越看结构(实战)。</p>
+  <div class="boards">
+    <div class="bcard"><div class="b-h"><span class="b-name">作战 / 场次看板</span><span class="b-cad">单场/日 · 过程</span></div><div class="b-who">给:直播运营 / 各产品经理</div><ul><li>单场 GMV、GPM、停留、转化漏斗、投流 ROAS</li><li>退货率、客诉、自然/付费流量比</li></ul></div>
+    <div class="bcard"><div class="b-h"><span class="b-name">周复盘</span><span class="b-cad">周 · 实战L1</span></div><div class="b-who">给:增长 / 达人 / 商家运营</div><ul><li>转化、复购、活跃达人、动销商家周波动</li><li>护栏:退货率、头部集中度、ROAS 异动</li></ul></div>
+    <div class="bcard"><div class="b-h"><span class="b-name">经营看板</span><span class="b-cad">月 · 实战L1</span></div><div class="b-who">给:直播电商业务负责人</div><ul><li>北极星 + 消费/双供给侧 L1 + 护栏 + 达成率</li><li>take rate、生态健康度,每行配"为什么+下一步"</li></ul></div>
+    <div class="bcard"><div class="b-h"><span class="b-name">战略看板</span><span class="b-cad">季 · 实战结构</span></div><div class="b-who">给:负责人 + 高层</div><ul><li>北极星趋势、达人/商家生态结构、自然流量健康度</li><li>竞争位势(vs 货架电商/其他直播平台)、北极星迁移信号</li></ul></div>
+  </div>
+  <div class="note"><b>经营 vs 战略:</b>经营看板管"这个月怎么把仗打好"(关注波动、归因、月度纠偏);战略看板管"这场仗还要不要这么打"(刻意忽略单场波动,看结构性变化,如增长是否过度依赖投流与头部主播)。</div>
+</div></section>
+
+<!-- 06 阶段演进与北极星迁移 -->
+<section style="border-bottom:none"><div class="wrap">
+  <div class="sec-label"><span class="sec-num">06</span><h2 class="serif">阶段演进与北极星迁移</h2></div>
+  <p class="sec-sub">直播电商的迁移主线,是从"规模虚高"走向"健康成交"再走向"生态可持续"。北极星不是终身制。迁移纪律:一次只迁一个、提前一个季度宣布、新旧并行观察一个周期再切。</p>
+  <div class="migrate">
+    <div class="mstep"><div class="ms-t">冷启期 · 0→1</div><div class="ms-n">双供给密度</div><div class="ms-d">有主播肯播、有好货可卖,内容供给与商品供给同时跑通</div></div>
+    <div class="mstep"><div class="ms-t">增长期 · 1→10</div><div class="ms-n">看播UV / 下单 GMV</div><div class="ms-d">拉起规模、验证内容带货模型,允许一定虚高</div></div>
+    <div class="mstep cur"><div class="ms-t">健康期 · 当下 ●</div><div class="ms-n">结算 GMV + 复购</div><div class="ms-d">治理退货与虚假宣传,从"下单口径"切到"结算口径",追求真实可持续成交</div></div>
+    <div class="mstep"><div class="ms-t">成熟期 · 10→N</div><div class="ms-n">货币化率 + 生态健康</div><div class="ms-d">提升 take rate 的同时,守住自然流量占比与达人/商家生态多样性</div></div>
+  </div>
+  <div class="note"><b>迁移信号(出现即考虑切换):</b>① 下单 GMV 增长但退货率同步走高 → 从"下单口径"切"结算口径" ② GMV 增长主要来自投流、自然流量占比下滑 → 重估增长质量 ③ 头部主播 GMV 集中度过高 → 北极星需补充达人生态健康度约束。</div>
+</div></section>
+
+<footer><div class="wrap"><div class="mono">
+  方法论来源 · AARRR(McClure, 2007) · North Star Framework(Amplitude) · Lean Analytics(2013) · Goodhart's Law(护栏指标) · OKR 结果-驱动因子(Andy Grove)<br>
+  由「业务指标体系与数据看板」skill 生成 · 业务类型:直播电商(混合业态 · 双供给侧 · 内容带货)
+</div></div></footer>
+</body>
+</html>
